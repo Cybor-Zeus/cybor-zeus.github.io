@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head><script>window.OCHIQ=1</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Agro monitoring platforma</title>
+<meta name="description" content="Agro monitoring platforma: bug'doy va boshqa ekinlar monitoringi, Sentinel-2 sun'iy yo'ldosh suratlari, dalalar xaritasi, NDVI va xlorofill indeksi, hisobotlar.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agro monitoring platforma">
+<meta property="og:title" content="Agro monitoring platforma">
+<meta property="og:description" content="Agro monitoring platforma: bug'doy va boshqa ekinlar monitoringi, Sentinel-2 sun'iy yo'ldosh suratlari, dalalar xaritasi, NDVI va xlorofill indeksi, hisobotlar.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://cybor-zeus.github.io/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Agro monitoring platforma", "alternateName": "Agro Monitoring", "url": "https://cybor-zeus.github.io/", "inLanguage": "uz"}</script>
+</head>
+<body data-page="bosh">
+<div id="fonv" aria-hidden="true"><img id="rasm" src="bugdoy.jpg" alt=""><canvas id="shamol" hidden></canvas></div>
+<div id="map" tabindex="0" aria-label="Andijon viloyati xaritasi"></div>
+
+<nav id="nav" class="glass" aria-label="Bo'limlar">
+  <a class="logo" href="#bosh"><img src="logo.svg" alt="" width="48" height="48"><b>Agro<br>Monitoring</b></a>
+  <a href="#bosh">Bosh</a>
+  <a href="#xarita">Xarita</a>
+  <a href="#suv">Suv monitoringi</a>
+  <a href="#yoldosh">Suratlar</a>
+  <a href="#hisobot">Bug'doy</a>
+  <a href="#fermer">Fermerlar</a>
+  <a href="#kuzatuv">Kuzatuv</a>
+  <a href="#xojalik">Xo'jalik daftari</a>
+  <a href="#diagramma">Hisobot</a>
+  <a href="#ekin3d">3D ekinlar</a>
+  <span class="sp"></span>
+  <button id="korinish" type="button" aria-expanded="false" aria-controls="sozlama">Sozlamalar</button>
+</nav>
+
+<div id="sozOyna" class="glass" hidden></div>
+
+<main>
+  <section id="p-bosh" class="page">
+    <div class="birinchi">
+    <div class="hero">
+      <h1>Andijon dalalari<br>kuzatuvda</h1>
+      <p id="boshMatn"></p>
+      <div class="row"><a class="btn pri" href="#xarita">Xaritani ochish</a><button class="btn" type="button" data-ga="#maqsad">Dastur haqida</button><button class="btn" type="button" data-ga="#sozJoy">Sozlamalar</button></div>
+    </div>
+    <dl id="raqam" class="glass"></dl>
+    </div>
+    <div class="glass panel ikki" id="maqsad">
+      <div><h2>Dasturning maqsadi</h2>
+        <p class="katta">Andijon viloyatidagi ekin maydonlarini yo'ldosh suratlari orqali muntazam kuzatish.</p>
+        <p>Dastur bug'doy maydonini hisoblaydi, ekinning rivojlanishini baholaydi va e'tibor talab qiladigan dalalarni ko'rsatadi. Shunda qaysi dalaga birinchi borish kerakligi oldindan ko'rinadi.</p></div>
+      <nav aria-label="Dastur bo'limlari">
+        <a href="#xarita"><b>Xarita</b><span>Dalalar, ko'rsatkichlar va qatlamlar</span></a>
+        <a href="#suv"><b>Suv monitoringi</b><span>Qaysi dala quruq, qaysi biri nam: qizildan ko'kkacha rangli xarita</span></a>
+        <a href="#yoldosh"><b>Suratlar</b><span>Sentinel-2 suratlari ro'yxati va hisoblash</span></a>
+        <a href="#hisobot"><b>Bug'doy</b><span>Tuman va massivlar bo'yicha maydon, Excel va ArcGIS fayli</span></a>
+        <a href="#fermer"><b>Fermerlar</b><span>Har fermerning dalalari, yeri va bug'doyi</span></a>
+        <a href="#kuzatuv"><b>Kuzatuv</b><span>Ob-havo, hozirgi bug'doy, e'tibor talab dalalar</span></a>
+        <a href="#xojalik"><b>Xo'jalik daftari</b><span>Dala ishlari, ombor va moliya yozuvlari</span></a>
+        <a href="#diagramma"><b>Hisobot</b><span>Kunlik, oylik va yillik diagrammalar</span></a>
+        <a href="#ekin3d"><b>3D ekinlar</b><span>20 ta ekinning unishidan pishishigacha o'sishi va izohi</span></a>
+      </nav>
+    </div>
+    <div class="glass panel"><h2>Ko'rsatkichlar nimani bildiradi</h2><dl id="atama"></dl></div>
+    <div class="ikkiP">
+      <div class="glass panel"><h2>Dastur haqida</h2>
+        <dl class="haq">
+          <dt>Suratlar</dt><dd>Copernicus Sentinel-2, bir katak 10–20 metr. Yangi surat odatda 2–5 kunda chiqadi, bulutli kunlar o'tkazib yuboriladi.</dd>
+          <dt>Dala chegaralari</dt><dd>Siz bergan viloyat, tuman va kontur SHP fayllari.</dd>
+          <dt>Fon va ob-havo</dt><dd>Esri World Imagery, OpenStreetMap, Open-Meteo.</dd>
+          <dt>Aniqligi</dt><dd>Barcha maydonlar yo'ldosh bahosi. Rasmiy hisobotdan oldin bir nechta dalani joyida tekshiring.</dd>
+          <dt>Saqlanishi</dt><dd>Hisoblangan natijalar va yozuvlar shu kompyuterda turadi.</dd>
+          <dt>Rasm</dt><dd>Bug'doy fotosurati: W.carter, Shvetsiya, Wikimedia Commons (CC0).</dd>
+        </dl></div>
+      <div class="glass panel" id="sozJoy"><div id="sozlama">
+        <h2>Sozlamalar</h2>
+        <label>Oynalar shaffofligi <output id="shO"></output><input id="sh" type="range" min="0" max="85" step="5"></label>
+        <label class="ck"><input id="blur" type="checkbox"> Orqa fonni xiralashtirish <small>Kompyuter sekinlashsa, o'chiring</small></label>
+        <label class="ck"><input id="harakat" type="checkbox"> Bosh sahifada bug'doy tebranib tursin</label>
+        <label class="ck"><input class="avtoC" type="checkbox"> Yangi suratlar o'zi hisoblansin <small class="avtoH"></small></label>
+        <button class="btn" id="sozQ" type="button">Boshlang'ich sozlamalar</button><div id="nashr"></div><div id="ulanish"></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section id="p-xarita" class="page" hidden>
+    <div id="chap" class="glass">
+      <form id="qidir" role="search"><input id="q" type="search" placeholder="Kontur, massiv, fermer yoki STIR" aria-label="Qidirish" autocomplete="off"><div id="topildi" class="glass" hidden></div></form>
+      <div id="egaB" hidden></div>
+      <div class="two"><label>Tuman<select id="fT"></select></label><label>Massiv<select id="fM"></select></label><label class="keng">MFY<select id="fF"></select></label></div>
+      <h2 id="suvH">Dalalar namligi (NDMI)</h2><h2 id="rejimH">Dalalar rangi</h2>
+      <div id="rejim" class="seg" role="group" aria-label="Dalalar rangi"></div>
+      <div id="sanaL"><label>Surat sanasi<select id="fS"></select></label><button class="btn" id="ijro" type="button">▶ Mavsumni ko'rsatish</button></div>
+      <div id="izohR"></div>
+      <h2 id="qatH">Qatlamlar <small>shaffofligini suring</small></h2>
+      <div id="qatlam"></div>
+    </div>
+    <div id="fonlar" class="glass" role="group" aria-label="Xaritalar">
+      <div><button type="button" id="bEsri" aria-pressed="true"><i></i>Esri xaritasi</button><select id="fon" aria-label="Fon xaritasi turi"></select><input type="range" min="5" max="100" step="5" data-f="fon" aria-label="Esri xaritasi ko'rinishi"></div>
+      <div><button type="button" id="bRgb" aria-pressed="false"><i></i>Sentinel-2</button><select id="rgbS" aria-label="Surat sanasi"></select><input type="range" min="5" max="100" step="5" data-f="rang" aria-label="Sentinel-2 ko'rinishi"></div>
+    </div>
+    <div id="ong" class="glass" hidden></div>
+    <div id="suvK" class="glass" hidden></div>
+    <div id="suvL" class="glass"><b>Dalalar namligi</b><i class="ramp"></i><p><span>quruq</span><span>o'rtacha</span><span>nam</span></p><p><span><i></i>surat yo'q</span></p><p id="suvLs"></p></div>
+    <button id="suvI" class="glass" type="button" aria-controls="suvK" aria-expanded="false" aria-label="Suv omborlarini ochish" title="Suv omborlari"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 2.5c3.2 4 5 6.6 5 9a5 5 0 0 1-10 0c0-2.4 1.8-5 5-9z" fill="#5fc3e8"/><path d="M2 18.2c1.7-1.3 3.3-1.3 5 0s3.3 1.3 5 0 3.3-1.3 5 0 3.3 1.3 5 0M2 21.7c1.7-1.3 3.3-1.3 5 0s3.3 1.3 5 0 3.3-1.3 5 0 3.3 1.3 5 0" fill="none" stroke="#9fdcf3" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    <div id="xarS" class="glass"></div>
+    <button id="gpsI" class="glass" type="button" aria-pressed="false" aria-label="Turgan joyim (GPS)" title="Turgan joyim (GPS)"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 1.8v3.7M12 18.5v3.7M1.8 12h3.7M18.5 12h3.7"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg></button>
+    <button id="gpsX" class="glass" type="button" aria-live="polite" hidden></button>
+    <button id="chizI" class="glass" type="button" aria-controls="chizM" aria-expanded="false" aria-label="O'lchash: maydon, masofa, nuqta" title="O'lchash: maydon, masofa, nuqta"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 16.500L16.500 2.500l5 5L7.500 21.500zM6.500 12.500l2 2M9.500 9.500l3 3M12.500 6.500l2 2"/></svg></button>
+    <div id="chizM" class="glass" hidden></div>
+    <div id="chizP" class="glass" hidden><div aria-live="polite"><b></b><small></small></div><input id="chizN" type="text" maxlength="40" placeholder="Nomi (yozmasa ham bo'ladi)" aria-label="O'lchov nomi" autocomplete="off" hidden><p><button type="button" class="btn" id="chizG" aria-label="Turgan joyimni qo'shish (GPS)" title="Turgan joyimni qo'shish (GPS)">GPS</button><button type="button" class="btn" id="chizO">Orqaga</button><button type="button" class="btn" id="chizB">Yopish</button><button type="button" class="btn pri" id="chizS">Saqlash</button></p></div>
+    <div id="pastki" class="glass"><button type="button" id="chapT" aria-controls="chap" aria-expanded="false">Qidirish va qatlamlar</button><button type="button" id="zp" aria-label="Yaqinlashtirish">+</button><button type="button" id="zm" aria-label="Uzoqlashtirish">−</button><button type="button" id="zf">Hammasi</button><span id="masshtab"><i></i><b></b></span><span id="koord"></span><span id="manba"></span></div>
+    <div id="tip" class="glass" hidden></div>
+    <div id="sanaK" class="glass" hidden></div>
+  </section>
+
+  <section id="p-yoldosh" class="page sheet" hidden>
+    <div class="glass card">
+      <header><div><h1>Yo'ldosh suratlari</h1><p>Sentinel-2 har bir joyni bir necha kunda bir suratga oladi. Hisoblangan surat bo'yicha har dalaning vegetatsiya indeksi (NDVI) saqlanadi.</p></div>
+        <div class="row"><label>Mavsum<select id="mavsum"></select></label><button class="btn pri" id="mavsumH" type="button">Mavsumni hisoblash</button></div></header>
+      <p class="avtoQ"><label class="ck"><input class="avtoC" type="checkbox"> Yangi suratlar o'zi hisoblansin</label> <span class="avtoH"></span></p>
+      <div id="jarayon" role="status" hidden><div><b></b><span></span></div><progress max="1" value="0"></progress><button class="btn" type="button">To'xtatish</button></div>
+      <div id="suratlar"></div>
+    </div>
+  </section>
+
+  <section id="p-hisobot" class="page sheet" hidden>
+    <div class="glass card">
+      <header><div><h1>Bug'doy hisoboti</h1><p id="hisobotM"></p></div>
+        <div class="row"><button class="btn" id="csv" type="button">Excel (CSV)</button><button class="btn" id="shp" type="button">ArcGIS (SHP)</button><button class="btn" id="chop" type="button">Chop etish</button></div></header>
+      <div id="hisobotJ"></div>
+      <details id="qoida"><summary>Bug'doyni aniqlash qoidasi</summary><p>Bug'doy bahorda zich o'sadi (NDVI yuqori), iyunda esa qurib, o'rib olinadi. Shu ikki belgi har bir 20×20 metrlik katakda alohida tekshiriladi, keyin dala ichidagi bug'doy maydoni hisoblanadi. Joyida tekshirilgan dalalarga qarab chegaralarni moslang.</p><div id="qoidaS"></div><button class="btn" type="button" id="qoidaQ">Boshlang'ich qiymatlar</button></details>
+    </div>
+  </section>
+
+  <section id="p-fermer" class="page sheet" hidden>
+    <div class="glass card">
+      <header><div><h1>Fermerlar</h1><p id="frM"></p></div><button class="btn" id="frC" type="button">Excel (CSV)</button></header>
+      <div class="row frF"><label>Qidirish<input id="frQ" type="search" placeholder="Nomi yoki STIR" autocomplete="off"></label><label>Tuman<select id="frT"></select></label><label>Turi<select id="frU"><option value="-1">Hammasi</option><option value="0">Fermer xo'jaliklari</option><option value="1">Korxona va tashkilotlar</option></select></label></div>
+      <div id="frJ"></div>
+    </div>
+  </section>
+
+  <section id="p-kuzatuv" class="page sheet" hidden>
+    <div class="glass card"><header><div><h1>Ob-havo</h1><p>Yaqin 7 kun, tuman markazi bo'yicha</p></div><label>Tuman<select id="havoT"></select></label></header><div id="havo"></div></div>
+    <div class="glass card"><header><div><h1>Hozirgi bug'doy</h1><p id="kuzM"></p></div><div class="row"><button class="btn pri" type="button" id="kuzE">Excelga yuklash</button><button class="btn" type="button" id="kuzG">Google Earth</button><button class="btn" type="button" id="kuzX">Xaritada ko'rish</button></div></header><div id="kuz"></div></div>
+    <div class="glass card"><header><div><h1>Diqqat talab dalalar</h1></div></header><div id="diqqat"></div></div>
+  </section>
+
+  <section id="p-xojalik" class="page sheet" hidden></section>
+
+  <section id="p-diagramma" class="page sheet" hidden>
+    <div class="glass card"><header><div><h1>Hisobot</h1><p class="avtoH"></p></div>
+      <div class="row"><div id="dgD" class="seg uch" role="group" aria-label="Davr"></div><label>Hudud<select id="dgT"></select></label><button class="btn" id="dgJ" type="button"></button></div></header>
+      <dl id="dgK"></dl></div>
+    <div class="dgG"><div class="glass card dg" id="dg1"></div><div class="glass card dg" id="dg2"></div></div>
+    <div class="dgG"><div class="glass card dg" id="dg3"></div><div class="glass card dg" id="dg6"></div></div>
+    <div class="dgG"><div class="glass card dg" id="dg4"></div><div class="glass card dg" id="dg5"></div></div>
+  </section>
+
+  <section id="p-ekin3d" class="page sheet" hidden>
+    <div class="glass card">
+      <header><div><h1>3D ekinlar</h1><p>Ekinni tanlang: 20 soniyada unib chiqishidan pishishigacha o'sadi, o'rtada shamol va yomg'ir bo'ladi. Sahnani sichqoncha bilan burish mumkin.</p></div></header>
+      <div id="e3L" role="group" aria-label="Ekin turi"></div>
+      <div id="e3Joy"><canvas id="e3C" tabindex="0" aria-label="Ekin o'sishining 3D ko'rinishi"></canvas>
+        <div id="e3Y"><b id="e3N"></b><span id="e3S"></span><small><i id="e3D"></i> · <i id="e3W"></i></small></div>
+        <div id="e3B0"><button class="btn pri" type="button" id="e3P"></button><input id="e3T" type="range" min="0" max="20" step=".05" value="0" aria-label="O'sish vaqti"><span id="e3V"></span><button class="btn" type="button" id="e3K">Keyingi ekin</button><button class="btn" type="button" id="e3B">To'liq ekran</button></div></div>
+      <h1 id="e3H"></h1><div id="e3I"></div>
+    </div>
+  </section>
+</main>
+<div id="yukX" class="glass" role="status">Ma'lumot yuklanmoqda…</div>
+<div id="dgTip" class="glass" hidden></div>
+<div id="toast" class="glass" role="status" hidden></div>
+<script src="ilova.js"></script><script src="vil.js"></script><script src="geo.js"></script><script src="map.js"></script><script src="kuz_model.js"></script><script src="sat.js"></script><script src="kuzatuv.js"></script><script src="shamol.js"></script><script src="diagramma.js"></script><script src="eksport.js"></script><script src="fermer.js"></script><script src="ekin3d.js"></script><script src="ekinlar.js"></script><script src="suv.js"></script><script src="hammasi.js"></script><script src="app.js"></script><script src="gps.js"></script><script src="chizma.js"></script>
+</body>
+</html>
